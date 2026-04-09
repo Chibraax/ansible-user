@@ -1,8 +1,5 @@
 ---
 
-- ansible.builtin.debug:
-    msg: " {{ ansible_facts['distribution'] }}" 
-# For Debian
 - name: "Create {{ username }} sudo user"
   user:
     name: "{{ username }}"
@@ -11,10 +8,9 @@
     shell: /bin/bash
     append: true
     groups: sudo
-    #password: "{{ password | trim | password_hash('sha512') }}"
     password: "{{ password_user}}"
 
-  when: ansible_facts["distribution"] == "Debian" 
+  when: ansible_facts["distribution"] == "Debian"
 
 # For Arch
 - name: "Create {{ username }} wheel user for Arch User"
@@ -36,5 +32,3 @@
     line: "{{ username }} ALL=(ALL) NOPASSWD:ALL"
   become: true
   when: user_is_sudo
-
-
