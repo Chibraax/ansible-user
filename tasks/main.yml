@@ -11,6 +11,7 @@
     password: "{{ password_user}}"
 
   when: ansible_facts["distribution"] == "Debian"
+  tags: user
 
 # For Arch
 - name: "Create {{ username }} wheel user for Arch User"
@@ -24,6 +25,7 @@
     password: "{{ password_user }}"
 
   when: ansible_facts["distribution"] == "Archlinux"
+  tags: user
 
 
 - name: Let user execute sudo without password prompt
@@ -32,3 +34,4 @@
     line: "{{ username }} ALL=(ALL) NOPASSWD:ALL"
   become: true
   when: user_is_sudo
+  tags: user
