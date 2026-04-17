@@ -5,7 +5,7 @@
     name: "{{ username }}"
     create_home: true
     home: "/home/{{ username }}"
-    shell: /bin/bash
+    shell: /usr/bin/zsh
     append: true
     groups: sudo
     password: "{{ password_user}}"
@@ -19,7 +19,7 @@
     name: "{{ username }}"
     create_home: true
     home: "/home/{{ username }}"
-    shell: /bin/bash
+    shell: /usr/bin/zsh
     append: true
     groups: wheel
     password: "{{ password_user }}"
